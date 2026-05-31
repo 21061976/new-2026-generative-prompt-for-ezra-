@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>דוח ניהול סיכונים — תוכנית "ישראל ריאלית" - תפיסת חינוך STEM</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,sans-serif;line-height:1.6;background:linear-gradient(135deg,#667eea,#764ba2);color:#2c3e50}
+.wrap{max-width:1100px;margin:0 auto;background:rgba(255,255,255,.98);border-radius:20px;box-shadow:0 25px 50px rgba(0,0,0,.15);overflow:hidden}
+.hdr{background:linear-gradient(135deg,#1a3a5c,#2c3e50);color:#fff;padding:50px 40px;text-align:center}
+.hdr h1{font-size:2.6em;margin-bottom:10px;text-shadow:2px 2px 4px rgba(0,0,0,.3)}
+.hdr .sub{font-size:1.2em;opacity:.9;margin-bottom:6px}
+.hdr .meta{display:inline-block;background:rgba(255,255,255,.2);padding:7px 16px;border-radius:20px;font-size:.85em;margin-top:10px}
+.nav{position:sticky;top:0;background:linear-gradient(135deg,#34495e,#2c3e50);z-index:900;box-shadow:0 4px 8px rgba(0,0,0,.2)}
+.nav ul{display:flex;list-style:none}
+.nav li{flex:1}
+.nav a{display:block;padding:14px 8px;color:#bdc3c7;text-decoration:none;text-align:center;font-weight:600;font-size:.8em;transition:all .3s;border-left:1px solid #2c3e50}
+.nav li:first-child a{border-left:none}
+.nav a:hover{background:#2c3e50;color:#fff}
+section{scroll-margin-top:55px}
+.sec-hdr{background:linear-gradient(135deg,#e74c3c,#c0392b);color:#fff;padding:22px 35px;font-size:1.8em;font-weight:700;text-align:center;position:relative}
+.sec-hdr::after{content:'';position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);width:60px;height:4px;background:rgba(255,255,255,.8);border-radius:2px}
+.proj-ov{padding:35px;background:linear-gradient(135deg,#f8f9fa,#e9ecef)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:20px}
+.card{background:#fff;padding:20px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.07);border-top:4px solid #3498db}
+.card h4{color:#2c3e50;margin-bottom:8px;font-size:1em}
+.list-sec{background:#fff;margin:22px 35px;padding:24px;border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,.07)}
+.list-sec h3{color:#2c3e50;margin-bottom:14px;font-size:1.3em;text-align:center}
+.item{background:#f8f9fa;margin:10px 0;padding:16px;border-radius:9px;border-right:4px solid #27ae60}
+.risks-wrap{padding:35px;background:#fff}
+.risk-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.sum-card{background:linear-gradient(135deg,#f8f9fa,#e9ecef);padding:18px;border-radius:12px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.sum-num{font-size:2.5em;font-weight:700;margin-bottom:6px}
+.c-vh{color:#e74c3c}.c-h{color:#f39c12}.c-m{color:#e8b800}.c-l{color:#27ae60}
+.risks-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:22px;margin-top:24px}
+.risk-card{background:#fff;border-radius:14px;box-shadow:0 8px 25px rgba(0,0,0,.09);padding:24px;border-top:5px solid}
+.risk-very-high{border-top-color:#e74c3c}.risk-high{border-top-color:#f39c12}.risk-medium{border-top-color:#e8b800}.risk-low{border-top-color:#27ae60}
+.risk-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;gap:10px}
+.risk-title{font-size:1.1em;font-weight:700;color:#2c3e50;flex:1}
+.sev{padding:5px 12px;border-radius:20px;font-size:.75em;font-weight:700;color:#fff;white-space:nowrap}
+.severity-very-high{background:#e74c3c}.severity-high{background:#f39c12}.severity-medium{background:#e8b800;color:#2c3e50}.severity-low{background:#27ae60}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0;text-align:center}
+.metric{background:#f8f9fa;padding:12px;border-radius:9px}
+.metric-val{font-size:1.6em;font-weight:700;color:#2c3e50}
+.metric-lbl{font-size:.8em;color:#7f8c8d;margin-top:3px}
+.desc{color:#34495e;line-height:1.7;background:#f8f9fa;padding:14px;border-radius:9px;margin-top:12px;border-right:4px solid #bdc3c7;font-size:.95em}
+.impact-title{font-weight:700;color:#e74c3c;margin:14px 0 6px}
+.opp-title{font-weight:700;color:#27ae60;margin:14px 0 6px}
+.ulist{list-style:none;padding-right:10px}
+.ulist li{padding:6px 0;border-bottom:1px solid #ecf0f1;font-size:.92em}
+.ulist.imp li::before{content:'⚠️';margin-left:6px}
+.ulist.opp li::before{content:'✅';margin-left:6px}
+.strats{padding:40px 35px;background:linear-gradient(135deg,#ecf0f1,#dfe6e9)}
+.strat{background:#fff;margin:22px 0;border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.09);overflow:hidden}
+.strat-hdr{background:linear-gradient(135deg,#27ae60,#2ecc71);color:#fff;padding:18px 24px;font-weight:700;font-size:1.15em}
+.strat-body{padding:22px 24px}
+.strat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:14px}
+.strat-item{background:#f8f9fa;padding:14px;border-radius:10px;border-right:4px solid #27ae60}
+.strat-item h5{color:#27ae60;margin-bottom:5px;font-size:.95em}
+.strat-item p{font-size:.88em;color:#34495e}
+.badge-t{display:inline-block;background:#3498db;color:#fff;padding:3px 10px;border-radius:12px;font-size:.75em;margin-top:6px}
+.badge-k{display:inline-block;background:#8e44ad;color:#fff;padding:3px 10px;border-radius:12px;font-size:.75em;margin-top:6px}
+.innov-reg{background:linear-gradient(135deg,#f8f9fa,#e9ecef);padding:40px 35px}
+.white-box{background:#fff;padding:24px;border-radius:14px;margin:20px 0;box-shadow:0 6px 20px rgba(0,0,0,.07)}
+.comm-box{background:#f0f8ff;padding:18px;border-radius:12px;margin-top:18px;border-left:5px solid #3498db}
+.innov-level{background:linear-gradient(135deg,#8e44ad,#9b59b6);color:#fff;padding:40px 35px;text-align:center}
+.innov-score{font-size:4.5em;font-weight:700;margin:20px 0;text-shadow:2px 2px 5px rgba(0,0,0,.3)}
+.innov-lbl{font-size:1.2em;opacity:.9;margin-top:-12px;margin-bottom:12px}
+.comp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}
+.comp{background:rgba(255,255,255,.14);padding:18px;border-radius:13px;border:1px solid rgba(255,255,255,.2)}
+.comp-score{font-size:2.2em;font-weight:700;color:#f39c12;margin-bottom:6px}
+.comp-title{font-size:1em;font-weight:700;margin-bottom:6px}
+.reg-wrap{padding:35px;background:#ecf0f1}
+.reg-table{width:100%;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.07)}
+.reg-table th,.reg-table td{padding:14px 16px;text-align:right;border-bottom:1px solid #ecf0f1;vertical-align:top}
+.reg-table th{background:#34495e;color:#fff;font-weight:700}
+.badge-full{background:#27ae60;color:#fff;padding:3px 10px;border-radius:10px;font-size:.82em;font-weight:700;display:inline-block}
+.badge-partial{background:#f39c12;color:#fff;padding:3px 10px;border-radius:10px;font-size:.82em;font-weight:700;display:inline-block}
+.badge-dev{background:#3498db;color:#fff;padding:3px 10px;border-radius:10px;font-size:.82em;font-weight:700;display:inline-block}
+.badge-improve{background:#e74c3c;color:#fff;padding:3px 10px;border-radius:10px;font-size:.82em;font-weight:700;display:inline-block}
+.exec{padding:40px 35px;background:linear-gradient(135deg,#2c3e50,#34495e);color:#fff}
+.exec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:22px 0}
+.exec-card{background:rgba(255,255,255,.1);padding:18px;border-radius:13px;border:1px solid rgba(255,255,255,.14)}
+.exec-card h4{color:#f39c12;font-size:1em;margin-bottom:8px}
+.recs{background:rgba(255,255,255,.07);padding:20px;border-radius:13px;margin-top:16px}
+.recs h3{color:#f39c12;margin-bottom:14px}
+.rec{background:rgba(255,255,255,.07);margin:10px 0;padding:14px;border-radius:9px;border-right:4px solid #f39c12;font-size:.92em}
+.ftr{background:#1a252f;color:#7f8c8d;text-align:center;padding:25px;font-size:.88em}
+.ftr strong{color:#3498db}
+.btn-edit,.btn-pdf,.btn-save{position:fixed;color:#fff;border:none;padding:12px 20px;border-radius:25px;cursor:pointer;font-size:.9em;font-weight:700;z-index:1000;left:20px}
+.btn-edit{top:20px;background:#3498db;box-shadow:0 4px 15px rgba(52,152,219,.4)}
+.btn-edit.on{background:#27ae60}
+.btn-pdf{top:68px;background:#e74c3c;box-shadow:0 4px 15px rgba(231,76,60,.4)}
+.btn-save{top:116px;background:#8e44ad;box-shadow:0 4px 15px rgba(142,68,173,.4)}
+.editable{padding:3px;border-radius:3px;transition:all .3s}
+.editable[contenteditable=true]{background:rgba(52,152,219,.1);border:2px dashed #3498db;outline:none;cursor:text;padding:5px}
+html{scroll-behavior:smooth}
+@media(max-width:700px){.nav a{font-size:.7em;padding:10px 4px}.risks-grid,.grid,.comp-grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr}.risk-sum{grid-template-columns:1fr 1fr}}
+@media print{*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}.btn-edit,.btn-pdf,.btn-save,.nav{display:none!important}body{background:#fff!important}.wrap{box-shadow:none!important;border-radius:0!important;max-width:100%!important}.risk-card,.strat,.card,.white-box{page-break-inside:avoid!important}@page{margin:10mm;size:A4}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<button class="btn-edit" id="eBtn" onclick="toggleEdit()">🎨 עריכה</button>
+<button class="btn-pdf" onclick="window.print()">📄 PDF</button>
+<button class="btn-save" onclick="saveHTML()">💾 שמור</button>
+<header class="hdr">
+  <h1 class="editable">⚠️ דוח ניהול סיכונים</h1>
+  <div class="sub editable">תוכנית "ישראל ריאלית" - תפיסת חינוך STEM — הטמעת תפיסת חינוך פדגוגית חדשה לפיתוח כשירויות STEM במערכת החינוך</div>
+  <div class="meta editable">אחראי: מינהל חדשנות וטכנולוגיה, משרד החינוך • 12 במאי 2026</div>
+</header>
+<nav class="nav"><ul>
+  <li><a href="#s1">📋 פרויקט</a></li><li><a href="#s2">⚠️ סיכונים</a></li><li><a href="#s3">📈 התמודדות</a></li><li><a href="#s4">🚀 אסדרה</a></li><li><a href="#s5">📊 חדשנות</a></li><li><a href="#s6">✅ רגולציה</a></li><li><a href="#s7">📝 סיכום</a></li>
+</ul></nav>
+<section id="s1"><div class="sec-hdr editable">📋 הגדרת הפרויקט</div><div class="proj-ov"><div class="grid"><div class="card"><h4>👤 <span class="editable">אחראי פרויקט</span></h4><p class="editable">מנהל תוכנית "ישראל ריאלית"</p></div><div class="card"><h4>🏢 <span class="editable">ארגון</span></h4><p class="editable">משרד החינוך</p></div><div class="card"><h4>🌍 <span class="editable">היקף</span></h4><p class="editable">לאומי - מגיל גן ועד התיכון</p></div><div class="card"><h4>📅 <span class="editable">לוח זמנים</span></h4><p class="editable">תשפ"ה-תש"צ (2025-2030)</p></div><div class="card"><h4>🚀 <span class="editable">סוג חדשנות</span></h4><p class="editable">חדשנות פדגוגית וארגונית (Disruptive)</p></div><div class="card"><h4>📋 <span class="editable">סטטוס רגולטורי</span></h4><p class="editable">טיוטה - דורש מנגנוני אסדרה גמישים</p></div></div></div><div class="list-sec"><h3 class="editable">🎯 מטרות הפרויקט</h3><div class="item editable"><strong>1. ניהול פעלני של השלומות האישית (Well-being)</strong><br>רכישת כשירויות לניהול פעלני של חיי הלומדים בכל ממדי החיים כאזרחים אורייני STEM.</div><div class="item editable"><strong>2. הגדלת המוביליות, הרלוונטיות והפריון</strong><br>שיפור מיומנויות של כלל העובדים במשק לצמצום פערים חברתיים וכלכליים.</div><div class="item editable"><strong>3. חיזוק תחומי ה-STEM ברמה הלאומית</strong><br>הכשרת מקצועני STEM להעצמת חוסנה הכלכלי, הביטחוני והמדעי של מדינת ישראל.</div></div><div class="list-sec"><h3 class="editable">📋 תוצרים מצופים</h3><div class="item editable"><strong>תוכניות לימודים מבוססות כשירויות</strong> — עדכון תוכניות למדעים, טכנולוגיה, הנדסה ומתמטיקה מותאמות PISA/TIMSS.</div><div class="item editable"><strong>מרחבי למידה חדשניים ומרכזי STEM</strong> — הקמת מעבדות Maker, שילוב AI ו-XR, ופיתוח מרכזים אזוריים.</div><div class="item editable"><strong>מתווה הערכה רב-ממדי</strong> — מעבר מהערכת ידע מסורתית לפורטפוליו, הערכת ביצועים ומבחני כשירויות.</div></div></section>
+<section id="s2"><div class="sec-hdr editable">⚠️ ניהול סיכונים</div><div class="risks-wrap"><div class="risk-sum"><div class="sum-card"><div class="sum-num c-vh editable">2</div><div>גבוהה מאוד</div></div><div class="sum-card"><div class="sum-num c-h editable">1</div><div>גבוהה</div></div><div class="sum-card"><div class="sum-num c-m editable">1</div><div>בינונית</div></div><div class="sum-card"><div class="sum-num c-l editable">0</div><div>נמוכה</div></div></div><div class="risks-grid"><div class="risk-card risk-very-high"><div class="risk-head"><div class="risk-title editable">פערי הוגנות נגישות לטכנולוגיה (פגיעה במוביליות)</div><div class="sev severity-very-high editable">חמור מאוד</div></div><div style="font-size:.9em;color:#3498db;margin-bottom:10px" class="editable">מקושר למטרה 2: מוביליות ופריון</div><div class="metrics"><div class="metric"><div class="metric-val editable">8</div><div class="metric-lbl">הסתברות</div></div><div class="metric"><div class="metric-val editable">9</div><div class="metric-lbl">עוצמת נזק</div></div><div class="metric"><div class="metric-val editable">72</div><div class="metric-lbl">דרגת חומרה</div></div></div><div class="desc editable">סכנה שרשויות חזקות יישמו את התוכנית בקלות בעוד הפריפריה תיוותר מאחור בשל מחסור בתשתיות ובכוח אדם מיומן.</div><div class="impact-title">השלכות:</div><ul class="ulist imp"><li class="editable">העמקת הפערים הסוציואקונומיים.</li><li class="editable">פגיעה באמון הציבור בתוכנית.</li><li class="editable">חוסר יכולת למצות פוטנציאל אנושי בפריפריה.</li></ul><div class="opp-title">הזדמנויות:</div><ul class="ulist opp"><li class="editable">הקמת מרכזי STEM אזוריים כמשאב משותף ונגיש.</li><li class="editable">שימוש בלמידה וירטואלית מבוססת AI לסגירת פערים.</li></ul></div><div class="risk-card risk-very-high"><div class="risk-head"><div class="risk-title editable">התנגדות לשינוי ומחסור במורים מתאימים</div><div class="sev severity-very-high editable">חמור מאוד</div></div><div style="font-size:.9em;color:#3498db;margin-bottom:10px" class="editable">מקושר למטרה 3: חיזוק תחומי ה-STEM</div><div class="metrics"><div class="metric"><div class="metric-val editable">9</div><div class="metric-lbl">הסתברות</div></div><div class="metric"><div class="metric-val editable">8</div><div class="metric-lbl">עוצמת נזק</div></div><div class="metric"><div class="metric-val editable">72</div><div class="metric-lbl">דרגת חומרה</div></div></div><div class="desc editable">המעבר מ"הוראת ידע" ל"הנחיית כשירויות" והוראה בין-תחומית דורש שינוי תפיסתי עמוק והכשרה ארוכה, מול תחרות כוח אדם עם התעשייה.</div><div class="impact-title">השלכות:</div><ul class="ulist imp"><li class="editable">יישום חלקי או שטחי של התוכנית בכיתות.</li><li class="editable">שחיקה גבוהה של צוותי הוראה.</li></ul><div class="opp-title">הזדמנויות:</div><ul class="ulist opp"><li class="editable">פיתוח מודלים של הוראה שיתופית (Co-Teaching) וקהילות מורים.</li></ul></div><div class="risk-card risk-high"><div class="risk-head"><div class="risk-title editable">עומס קוגניטיבי וניתוק תלמידים</div><div class="sev severity-high editable">גבוה</div></div><div style="font-size:.9em;color:#3498db;margin-bottom:10px" class="editable">מקושר למטרה 1: שלומות אישית</div><div class="metrics"><div class="metric"><div class="metric-val editable">7</div><div class="metric-lbl">הסתברות</div></div><div class="metric"><div class="metric-val editable">8</div><div class="metric-lbl">עוצמת נזק</div></div><div class="metric"><div class="metric-val editable">56</div><div class="metric-lbl">דרגת חומרה</div></div></div><div class="desc editable">למידה פעלנית ובין-תחומית, ללא תיווך נכון ופרסונליזציה, עלולה לייצר תסכול ונשירה בקרב תלמידים חלשים יותר.</div><div class="impact-title">השלכות:</div><ul class="ulist imp"><li class="editable">ירידה במוטיבציה במקום העלאתה.</li><li class="editable">פגיעה בתחושת המסוגלות של התלמידים.</li></ul><div class="opp-title">הזדמנויות:</div><ul class="ulist opp"><li class="editable">שילוב מערכות למידה אדפטיביות וחונכי AI להתאמת הקצב.</li></ul></div><div class="risk-card risk-medium"><div class="risk-head"><div class="risk-title editable">אי-הלימה בין תוכנית הלימודים להערכה פורמלית</div><div class="sev severity-medium editable">בינוני</div></div><div style="font-size:.9em;color:#3498db;margin-bottom:10px" class="editable">כללי - השפעה על כל המטרות</div><div class="metrics"><div class="metric"><div class="metric-val editable">6</div><div class="metric-lbl">הסתברות</div></div><div class="metric"><div class="metric-val editable">7</div><div class="metric-lbl">עוצמת נזק</div></div><div class="metric"><div class="metric-val editable">42</div><div class="metric-lbl">דרגת חומרה</div></div></div><div class="desc editable">עיכוב באסדרת בחינות הבגרות ומבחני המיצ"ב כך שישקפו כשירויות ולא ידע בלבד.</div><div class="impact-title">השלכות:</div><ul class="ulist imp"><li class="editable">מורים יחזרו להוראה מסורתית כדי "ללמד למבחן".</li><li class="editable">תסכול בקרב תלמידים המוערכים בשיטות מיושנות.</li></ul><div class="opp-title">הזדמנויות:</div><ul class="ulist opp"><li class="editable">קידום רפורמה מקיפה בהערכה מבוססת פורטפוליו והגנה בעל פה.</li></ul></div></div></div></section>
+<section id="s3"><div class="sec-hdr editable">📈 תוכנית התמודדות</div><div class="strats"><div class="strat"><div class="strat-hdr editable">פיתוח תשתיות הוגנות (מענה לסיכון 1)</div><div class="strat-body"><p class="editable" style="color:#34495e;margin-bottom:14px">הקמת מערך מרכזי STEM אזוריים ושילוב סביבות וירטואליות מתקדמות המנגישות את הלמידה.</p><div class="strat-grid"><div class="strat-item"><h5 class="editable">מודל תקצוב דיפרנציאלי</h5><p class="editable">תעדוף רשויות במדד טיפוח נמוך.</p><span class="badge-t">רבעון 3, 2025</span></div><div class="strat-item"><h5 class="editable">פריסת מרכזים</h5><p class="editable">תכנון והקמת 5 מרכזים אזוריים בפריפריה.</p><span class="badge-t">רבעון 1, 2026</span></div><div class="strat-item"><h5 class="editable">מדד הצלחה</h5><p class="editable">עלייה ב-30% בהשתתפות תלמידי פריפריה בפרויקטים.</p><span class="badge-k">KPI</span></div></div></div></div><div class="strat"><div class="strat-hdr editable">מעטפת הכשרה ואסדרה לצוותי הוראה (מענה לסיכון 2 ו-4)</div><div class="strat-body"><p class="editable" style="color:#34495e;margin-bottom:14px">יצירת קהילות מקצועיות (PLC) והגמשת הרגולציה הפדגוגית לטובת הוראה בין-תחומית וגמישות בשעות.</p><div class="strat-grid"><div class="strat-item"><h5 class="editable">קהילות למידה</h5><p class="editable">פתיחת הכשרות ייעודיות ל"מנחי כשירויות".</p><span class="badge-t">רבעון 4, 2025</span></div><div class="strat-item"><h5 class="editable">פיילוט בגרות פורטפוליו</h5><p class="editable">השקת פיילוט הערכה אינטגרטיבית לבתי ספר מובילים.</p><span class="badge-t">שנת הלימודים תשפ"ז</span></div><div class="strat-item"><h5 class="editable">מדד הצלחה</h5><p class="editable">80% ממורי ה-STEM יעברו הכשרת פדגוגיה חדשנית.</p><span class="badge-k">KPI</span></div></div></div></div></div></section>
+<section id="s4"><div class="sec-hdr editable">🚀 אסדרת חדשנות</div><div class="innov-reg"><div class="white-box"><h3 style="color:#8e44ad;margin-bottom:12px" class="editable">פדגוגיה מוטת עתיד ומבוססת כשירויות</h3><p class="editable" style="color:#34495e;line-height:1.8">המעבר להוראה בין-תחומית, למידת Maker וסימולטורים, דורש מרחב רגולטורי מאפשר ללמידה במרחבי החיים (Out-of-school) ושילוב מנטורים חיצוניים.</p><p class="editable" style="color:#34495e;line-height:1.8;margin-top:10px">מחויבות לאחריות חברתית ואתית בשימוש בבינה מלאכותית, תוך קידום הוגנות ושקיפות בהערכה מותאמת אישית.</p></div><div class="comm-box"><h4>🏛️ המלצת ועדת המשנה לאסדרת חדשנות</h4><p class="editable" style="color:#34495e;line-height:1.8">לאשר "ארגז חול רגולטורי" למוסדות מקדמי STEM להפעלת מערכות שעות גמישות ומתן קרדיטציה ללמידה בלתי פורמלית.</p></div></div></section>
+<section id="s5"><div class="sec-hdr editable">📊 רמת החדשנות</div><div class="innov-level"><h2 class="editable" style="font-size:1.4em;margin-bottom:4px">ציון חדשנות כולל</h2><div class="innov-score editable">8.3</div><div class="innov-lbl editable">/ 10 — מהפכנית פדגוגית</div><p class="editable" style="opacity:.85;max-width:600px;margin:0 auto 16px">שינוי פרדיגמטי מהעברת ידע לבניית כשירויות אינטגרטיביות, מבוסס טכנולוגיה וגמישות מערכתית.</p><div class="comp-grid"><div class="comp"><div class="comp-score editable">9.5</div><div class="comp-title editable">השפעה פדגוגית</div><p class="editable" style="opacity:.85;font-size:.9em">שינוי מהותי מהוראת דיסציפלינות מבודדות לגישה בין-תחומית והוליסטית (CBL/PBL).</p></div><div class="comp"><div class="comp-score editable">8.0</div><div class="comp-title editable">מורכבות טכנולוגית</div><p class="editable" style="opacity:.85;font-size:.9em">אימוץ AI כחונך, כלי XR/VR, ומעבדות דיגיטליות מתקדמות.</p></div><div class="comp"><div class="comp-score editable">9.0</div><div class="comp-title editable">שינוי ארגוני</div><p class="editable" style="opacity:.85;font-size:.9em">דרישה למערכת שעות מודולרית, תפקידים חדשים, ומרחבי למידה גמישים.</p></div><div class="comp"><div class="comp-score editable">6.5</div><div class="comp-title editable">סיכון טכנולוגי</div><p class="editable" style="opacity:.85;font-size:.9em">תלות בתשתיות אינטרנט וענן בטוחות ואמינות, בדגש על AI.</p></div></div></div></section>
+<section id="s6"><div class="sec-hdr editable">✅ התאמה לדרישות אסדרה</div><div class="reg-wrap"><table class="reg-table"><thead><tr><th>דרישת אסדרה</th><th>סטטוס</th><th>פעולה נדרשת</th></tr></thead><tbody><tr><td class="editable"><strong>הכרה בלמידה אי-פורמלית</strong><br><small>קרדיטציה אקדמית/בית-ספרית לתוצרי מועדונים ותנועות.</small></td><td><span class="badge-improve">טעון שיפור</span></td><td class="editable">פיתוח מתווה "דרכון STEM" לתגים דיגיטליים אחידים.</td></tr><tr><td class="editable"><strong>הגמשת מערכת השעות</strong><br><small>מעבר לבלוקים של 90+ דקות ועבודה בינתחומית.</small></td><td><span class="badge-dev">בפיתוח</span></td><td class="editable">עדכון חוזר מנכ"ל לארגון שעות הלמידה.</td></tr><tr><td class="editable"><strong>הערכה ובגרויות חלופיות</strong><br><small>שילוב פורטפוליו דיגיטלי והגנה בע"פ כתחליף ציון.</small></td><td><span class="badge-partial">חלקי</span></td><td class="editable">פיילוט בגרות אינטגרטיבית באישור המזכירות הפדגוגית.</td></tr><tr><td class="editable"><strong>שילוב AI בהוראה ובהערכה</strong><br><small>רגולציה מותאמת לגיל (בדגש על גיל רך) ופרטיות נתונים.</small></td><td><span class="badge-full">תקין (עם בקרה)</span></td><td class="editable">החלת מסמך "בינה מלאכותית בגני הילדים" על שכבות נוספות.</td></tr></tbody></table></div></section>
+<section id="s7"><div class="sec-hdr editable">📝 סיכום מנהלים והמלצות</div><div class="exec"><h2 style="text-align:center;color:#f39c12;margin-bottom:18px" class="editable">סיכום ביצועי</h2><div class="exec-grid"><div class="exec-card"><h4>📊 רמת חדשנות</h4><p class="editable">שינוי פרדיגמה יסודי (Disruptive) מהוראה להנחיה.</p></div><div class="exec-card"><h4>🔐 הסיכון הגדול</h4><p class="editable">פערים בתשתיות והכשרת מורים שיובילו לאי-שוויון.</p></div><div class="exec-card"><h4>⚠️ רמת סיכון כוללת</h4><p class="editable">גבוהה (נדרשת היערכות מערכתית רוחבית).</p></div></div><div class="recs"><h3>💡 המלצות מרכזיות</h3><div class="rec editable"><strong>1. מיסוד הגמישות הארגונית</strong><br>להקים מנגנון אסדרה התומך בחדשנות פדגוגית ללמידה רציפה (24/7).</div><div class="rec editable"><strong>2. תעדוף הוגנות ופריפריה</strong><br>תקצוב מהיר של מרכזי STEM אזוריים כמשאב שוויוני מבוסס AI וטכנולוגיות ייצור.</div><div class="rec editable"><strong>3. מודל הערכה עדכני</strong><br>האצת סנכרון הבגרויות ומבחני המפמ"ר למסגרות PISA/TIMSS להערכת כשירויות הוליסטית.</div></div><p class="editable" style="text-align:center;margin-top:20px;opacity:.75;font-size:.9em">יש לאשר את תוכניות הפיתוח המקצועי לקראת שנת תשפ"ו.</p></div></section>
+<footer class="ftr"><p class="editable">דוח ניהול סיכונים פדגוגי ורגולטורי - מבוסס תפיסת ישראל ריאלית</p><p style="margin-top:6px;opacity:.8" class="editable">מבוסס על מסמך מנהל חדשנות וטכנולוגיה (גרסה 1.3), מאי 2026.</p><p style="margin-top:10px"><strong>פיתוח ועיצוב: ד"ר אסף אוזן</strong></p></footer>
+</div>
+<script>
+let ed=false;
+function toggleEdit(){ed=!ed;document.querySelectorAll('.editable').forEach(e=>e.setAttribute('contenteditable',ed));const b=document.getElementById('eBtn');b.textContent=ed?'💾 סיים עריכה':'🎨 עריכה';b.classList.toggle('on',ed);}
+function saveHTML(){const a=document.createElement('a');a.href='data:text/html;charset=utf-8,'+encodeURIComponent(document.documentElement.outerHTML);a.download='risk_report.html';a.click();}
+</script>
+</body>
+</html>
